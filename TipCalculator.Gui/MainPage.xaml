@@ -5,6 +5,125 @@
              Title="Calculadora de propinas">
 
     <ScrollView>
+        <VerticalStackLayout
+            Margin="24"
+            Spacing="28">
+            <Border
+                Stroke="Gray"
+                Padding="16">
+                <Grid
+                    RowDefinitions="Auto,Auto,Auto"
+                    ColumnDefinitions="Auto,*"
+                    RowSpacing="6"
+                    ColumnSpacing="4">
+                    <Label
+                        Text="Importe del consumo:"
+                        HorizontalOptions="End"
+                        VerticalOptions="Center"/>
+                    <Entry
+                        Text="{Binding Path=ImporteDelConsumo}"
+                        Grid.Column="1"
+                        BackgroundColor="LightGray"
+                        x:Name="ImporteConsumoEntry"/>
+                    <Label
+                        Grid.Row="1"
+                        Text="# de personas:"
+                        HorizontalOptions="End"
+                        VerticalOptions="Center"/>
+                    <Entry
+                        Text="{Binding Path=NumeroDePersonas}"
+                        Grid.Row="1"
+                        Grid.Column="1"
+                        BackgroundColor="LightGray"
+                        x:Name="NumeroDePersonasEntry"/>
+                    <Label
+                        Grid.Row="2"
+                        Text="% propina:"
+                        HorizontalOptions="End"
+                        VerticalOptions="Center"/>
+                    <Entry
+                        Text="{Binding Path=PorcentajeDePropina}"
+                        Grid.Row="2"
+                        Grid.Column="1"
+                        BackgroundColor="LightGray"
+                        x:Name="PorcentajeDePropinaEntry"/>
+                </Grid>
+            </Border>
+
+            <HorizontalStackLayout
+                HorizontalOptions="Center"
+                Spacing="40">
+                <Button
+                    Text="Calcular"
+                    Clicked="OnCalcularButtonClicked"/>
+                <Button
+                    Text="Limpiar"
+                    Clicked="OnLimpiarButtonClicked"/>
+            </HorizontalStackLayout>
+
+        <Border
+            Stroke="Gray"
+            Padding="16">
+                <Border.StrokeShape>
+                    <RoundRectangle CornerRadius="10"/>
+                </Border.StrokeShape>
+                <Grid
+                    RowDefinitions="Auto,Auto,Auto,Auto"
+                    ColumnDefinitions="Auto,*"
+                    RowSpacing="8">
+                    <Label
+                        Text="Importe de la propina:"
+                        FontSize="Small"
+                        HorizontalOptions="Start"/>
+                    <Label
+                        Grid.Column="1"
+                        Text="{Binding Path=ImportePropina, StringFormat='{0:C2}'}"
+                        FontSize="Small"
+                        FontAttributes="Bold"
+                        HorizontalOptions="End"
+                        x:Name="ImporteDeLaPropinaLabel"/>
+                    <Label
+                        Grid.Row="1"
+                        Text="Propina por persona:"
+                        FontSize="Small"
+                        HorizontalOptions="Start"/>
+                    <Label
+                        Grid.Row="1"
+                        Grid.Column="1"
+                        Text="{Binding Path=PropinaPorPersona, StringFormat='{0:C2}'}"
+                        FontSize="Small"
+                        FontAttributes="Bold"
+                        HorizontalOptions="End"
+                        x:Name="PropinaPorPersonaLabel"/>
+                    <Label
+                        Grid.Row="2"
+                        Text="Importe total:"
+                        FontSize="Small"
+                        HorizontalOptions="Start"/>
+                    <Label
+                        Grid.Row="2"
+                        Grid.Column="1"
+                        Text="{Binding Path=ImporteTotal, StringFormat='{0:C2}'}"
+                        FontSize="Small"
+                        FontAttributes="Bold"
+                        HorizontalOptions="End"
+                        x:Name="ImporteTotalLabel"/>
+                    <Label
+                        Grid.Row="3"
+                        Text="Importe total por persona:"
+                        FontSize="Small"
+                        HorizontalOptions="Start"/>
+                    <Label
+                        Grid.Row="3"
+                        Grid.Column="1"
+                        Text="{Binding Path=ImporteTotalPorPersona, StringFormat='{0:C2}'}"
+                        FontSize="Small"
+                        FontAttributes="Bold"
+                        HorizontalOptions="End"
+                        x:Name="ImporteTotalPorPersonaLabel"/>
+                </Grid>
+            </Border>
+        </VerticalStackLayout>
     </ScrollView>
 
 </ContentPage>
