@@ -23,6 +23,5 @@
 			NumeroDePersonas = numeroDePersonas;
 			PorcentajeDePropina = porcentajeDePropina;
 		}
-
 	}
 }

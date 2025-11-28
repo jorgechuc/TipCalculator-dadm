@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:models="clr-namespace:TipCalculator.Gui.Models"
+             xmlns:viewmodels="clr-namespace:TipCalculator.Gui.ViewModels"
+             x:Class="TipCalculator.Gui.Views.SeparatedAccountsPage"
+             x:DataType="viewmodels:SeparatedAccountsViewModel"
+             Title="Cuentas separadas">
+    <Grid
+        RowDefinitions="Auto,*,Auto"
+        RowSpacing="12"
+        Margin="12">
+        <FlexLayout
+            JustifyContent="End"
+        >
+            <Button
+                Text="+"
+                FontSize="Medium"
+                FontAttributes="Bold"
+                HorizontalOptions="End"
+                Margin="0,0,4,0"
+                BackgroundColor="ForestGreen"
+            />
+            <Button
+                Text="X"
+                FontSize="Medium"
+                FontAttributes="Bold"
+                HorizontalOptions="End"
+                BackgroundColor="Red"
+            />
+        </FlexLayout>
+        <CollectionView
+            Grid.Row="1"
+            ItemsSource="{Binding Cuentas}"
+            SelectionMode="Single"
+            EmptyView="No se han registrado cuentas"
+            BackgroundColor="#f0f0f0">
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="{x:Type models:CuentaConsumoSeparada}">
+                    <ScrollView>
+                    <Border
+                        Stroke="Blue">
+                        <Border.StrokeShape>
+                            <RoundRectangle CornerRadius="5"/>
+                        </Border.StrokeShape>
+                            <Grid
+                                ColumnDefinitions="*,Auto"
+                                Padding="6"
+                                BackgroundColor="Blue">
+                                <Label
+                                    Text="{Binding Nombre}"
+                                    VerticalOptions="Center"
+                                    FontSize="Small"
+                                    TextColor="White"/>
+                                <VerticalStackLayout
+                                    Grid.Column="1"
+                                    Spacing="2">
+                                    <Label
+                                        Text="Importe:"
+                                        FontSize="Default"
+                                        HorizontalOptions="End"
+                                        TextColor="LightGray"/>
+                                    <Label
+                                        Text="{Binding Cuenta.ImporteDelConsumo, StringFormat='{0:C2}'}"
+                                        FontSize="Micro"
+                                        TextColor="LightGray"/>
+                                </VerticalStackLayout>
+                            </Grid>
+                    </Border>
+                    </ScrollView>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+
+        <Border
+            Grid.Row="2"
+            Padding="8">
+            <Border.StrokeShape>
+                <RoundRectangle CornerRadius="10"/>
+            </Border.StrokeShape>
+            <Grid
+                RowDefinitions="Auto,Auto,Auto"
+                ColumnDefinitions="*,Auto"
+                RowSpacing="5">
+                <Label
+                    Text="Importe del consumo:"
+                    FontSize="Micro"/>
+                <Label
+                    Grid.Column="1"
+                    Text="$1234,56"
+                    FontSize="Micro"/>
+                <Label
+                    Grid.Row="1"
+                    Text="Importe propina:"
+                    FontSize="Micro"/>
+                <Label
+                    Grid.Row="1"
+                    Grid.Column="1"
+                    Text="$1234,56"
+                    FontSize="Micro"/>
+                <Label
+                    Grid.Row="2"
+                    Text="Importe total:"
+                    FontSize="Micro"/>
+                <Label
+                    Grid.Row="2"
+                    Grid.Column="1"
+                    Text="$1234,56"
+                    FontSize="Micro"/>
+            </Grid>
+        </Border>
+    </Grid>
+</ContentPage>
