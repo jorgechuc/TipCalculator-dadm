@@ -20,6 +20,7 @@
                 HorizontalOptions="End"
                 Margin="0,0,4,0"
                 BackgroundColor="ForestGreen"
+                Command="{Binding AddSeparatedAccountCommand}"
             />
             <Button
                 Text="X"
@@ -45,26 +46,46 @@
                         </Border.StrokeShape>
                             <Grid
                                 ColumnDefinitions="*,Auto"
-                                Padding="6"
-                                BackgroundColor="Blue">
+                                Padding="6">
                                 <Label
                                     Text="{Binding Nombre}"
                                     VerticalOptions="Center"
-                                    FontSize="Small"
-                                    TextColor="White"/>
-                                <VerticalStackLayout
+                                    FontSize="Small"/>
+                                <Grid
+                                    RowDefinitions="Auto,Auto"
+                                    ColumnDefinitions="Auto,Auto,Auto"
                                     Grid.Column="1"
-                                    Spacing="2">
+                                    ColumnSpacing="8">
                                     <Label
-                                        Text="Importe:"
+                                        Text="Consumo"
                                         FontSize="Default"
-                                        HorizontalOptions="End"
-                                        TextColor="LightGray"/>
+                                        HorizontalOptions="End"/>
                                     <Label
-                                        Text="{Binding Cuenta.ImporteDelConsumo, StringFormat='{0:C2}'}"
-                                        FontSize="Micro"
-                                        TextColor="LightGray"/>
-                                </VerticalStackLayout>
+                                        Grid.Row="1"
+                                        Grid.Column="0"
+                                        Text="{Binding ImporteDelConsumo, StringFormat='{0:C2}'}"
+                                        FontSize="Micro"/>
+                                    <Label
+                                        Grid.Row="0"
+                                        Grid.Column="1"
+                                        Text="Propina"
+                                        FontSize="Micro"/>
+                                    <Label
+                                        Grid.Row="1"
+                                        Grid.Column="1"
+                                        Text="{Binding ImportePropina, StringFormat='{0:C2}'}"
+                                        FontSize="Micro"/>
+                                    <Label
+                                        Grid.Row="0"
+                                        Grid.Column="2"
+                                        Text="Total"
+                                        FontSize="Micro"/>
+                                    <Label
+                                        Grid.Row="1"
+                                        Grid.Column="2"
+                                        Text="{Binding ImporteTotal, StringFormat='{0:C2}'}"
+                                        FontSize="Micro"/>
+                                </Grid>
                             </Grid>
                     </Border>
                     </ScrollView>

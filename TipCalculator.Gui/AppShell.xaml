@@ -6,9 +6,25 @@
     xmlns:local="clr-namespace:TipCalculator.Gui.Views"
     Title="TipCalculator.Gui">
 
-    <ShellContent
-        Title="Home"
-        ContentTemplate="{DataTemplate local:SeparatedAccountsPage}"
-        Route="MainPage" />
+    <!--<ShellContent
+        Title="Agregar cuenta"
+        ContentTemplate="{DataTemplate local:SingleAccountPage}"
+        Route="SingleAccountPage" />-->
+    <TabBar>
+        <Tab
+            Title="Una cuenta">
+            <ShellContent
+                Title="Home"
+                ContentTemplate="{DataTemplate local:MainPage}"
+                Route="MainPage" />
+        </Tab>
+        <Tab
+            Title="Varias cuentas">
+            <ShellContent
+                Title="Home"
+                ContentTemplate="{DataTemplate local:SeparatedAccountsPage}"
+                Route="SeparatedAccountsPage" />
+        </Tab>
+    </TabBar>
 
 </Shell>

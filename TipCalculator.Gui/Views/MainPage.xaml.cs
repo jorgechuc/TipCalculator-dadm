@@ -1,6 +1,6 @@
 ﻿using TipCalculator.Gui.ViewModels;
 
-namespace TipCalculator.Gui
+namespace TipCalculator.Gui.Views
 {
     public partial class MainPage : ContentPage
     {

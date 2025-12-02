@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:viewmodels="clr-namespace:TipCalculator.Gui.ViewModels"
+             x:Class="TipCalculator.Gui.Views.SingleAccountPage"
+             x:DataType="viewmodels:SingleAccountViewModel"
+             Title="SingleAccountPage">
+    <VerticalStackLayout
+        Margin="16"
+        Spacing="24">
+        <Border
+            Stroke="Gray"
+            Padding="16">
+            <Grid
+                    RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto,Auto"
+                    ColumnDefinitions="*,Auto"
+                    RowSpacing="6"
+                    ColumnSpacing="4">
+                <Label
+                    Grid.Row="0"
+                    Grid.Column="0"
+                    Grid.ColumnSpan="2"
+                    Text="Nombre:"/>
+                <Entry
+                    Grid.Row="1"
+                    Grid.Column="0"
+                    Grid.ColumnSpan="2"
+                    Text="{Binding Persona}"
+                    BackgroundColor="#f0f0f0"/>
+                <Label
+                    Grid.Row="2"
+                    Grid.Column="0"
+                    Grid.ColumnSpan="2"
+                    Text="Importe del consumo:"
+                    HorizontalOptions="Start"
+                    VerticalOptions="Center"/>
+                <Entry
+                    Placeholder="Importe del consumo"
+                    Grid.Row="3"
+                    Grid.Column="0"
+                    Grid.ColumnSpan="2"
+                    Text="{Binding ImporteDelConsumo}"
+                    BackgroundColor="#f0f0f0"/>
+                <Label
+                    Grid.Row="4"
+                    Grid.ColumnSpan="2"
+                    Text="Porcentaje de propina:"
+                    Margin="0,8,0,0"
+                    HorizontalOptions="Start"
+                    VerticalOptions="Center"/>
+
+                <HorizontalStackLayout
+                    Grid.Row="5"
+                    Grid.ColumnSpan="2"
+                    HorizontalOptions="Center"
+                    Spacing="8">
+                    <Button
+                        Text="8%"
+                        WidthRequest="60"
+                        Command="{Binding SetPropinaCommand}"
+                        CommandParameter="8"
+                        />
+                    <Button
+                        Text="10%"
+                        WidthRequest="60"
+                        Command="{Binding SetPropinaCommand}"
+                        CommandParameter="10"
+                        />
+                    <Button
+                        Text="12.5%"
+                        WidthRequest="60"
+                        Command="{Binding SetPropinaCommand}"
+                        CommandParameter="12.5"
+                        />
+                    <Button
+                        Text="15%"
+                        WidthRequest="60"
+                        Command="{Binding SetPropinaCommand}"
+                        CommandParameter="15"
+                        />
+                </HorizontalStackLayout>
+                <Entry
+                    Grid.Row="6"
+                    Grid.Column="0"
+                    Placeholder="% propina"
+                    Text="{Binding PorcentajeDePropina}"
+                    BackgroundColor="#f0f0f0"/>
+                <Stepper 
+                    Grid.Row="6"
+                    Grid.Column="1"
+                    Maximum="20"
+                    Increment="0.5"
+                    Value="{Binding PorcentajeDePropina}"
+                    />
+            </Grid>
+        </Border>
+
+        <Grid
+            ColumnDefinitions="*,*"
+            ColumnSpacing="24" >
+            <Button
+                Text="Guardar"
+                BackgroundColor="Green"
+                Command="{Binding GuardarCommand}"/>
+            <Button
+                Grid.Column="1"
+                Text="Cancelar"
+                BackgroundColor="Red"
+                Command="{Binding CancelarCommand}"/>
+        </Grid>
+    </VerticalStackLayout>
+
+</ContentPage>

@@ -17,7 +17,7 @@
 		public CuentaConsumo(
 			decimal importeDelConsumo,
 			decimal porcentajeDePropina,
-			decimal numeroDePersonas = 1)
+			decimal numeroDePersonas=1)
 		{
 			ImporteDelConsumo = importeDelConsumo;
 			NumeroDePersonas = numeroDePersonas;
